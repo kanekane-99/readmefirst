@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#755af6">
+  <title>Read me first!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Read me first!</h1>
+    <div class="list-actions">
+      <button type="button" id="export-list">Export List</button>
+      <button type="button" id="import-list">Import List</button>
+      <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div class="toolbar">
+        <div class="search">
+          <input type="search" id="search" placeholder="Do I have this book at home?" aria-label="Do I have this book at home?" autocomplete="off">
+          <button type="button" class="close" id="clear-search" aria-label="Clear search" hidden></button>
+        </div>
+        <button type="button" class="add-new" id="add-new">Add new</button>
+      </div>
+      <div role="status"><p class="message" id="status" hidden></p></div>
+    </div>
+
+    <table class="books">
+      <thead>
+        <tr>
+          <th scope="col">Title</th>
+          <th scope="col">Author</th>
+          <th scope="col">Year</th>
+          <th scope="col">Editor</th>
+        </tr>
+      </thead>
+      <tbody id="book-list"></tbody>
+    </table>
+    <p class="message" id="empty" hidden>No books yet</p>
+  </main>
+
+  <dialog id="add-dialog" aria-labelledby="add-heading">
+    <form method="dialog">
+      <div class="dialog-header">
+        <h2 id="add-heading">Add new Title</h2>
+        <button type="button" class="close" aria-label="Close"></button>
+      </div>
+      <div class="fields">
+        <label for="add-title">Title</label>
+        <input id="add-title" name="title" placeholder="..." required autofocus autocomplete="off">
+        <label for="add-author">Author</label>
+        <input id="add-author" name="author" placeholder="..." autocomplete="off">
+        <label for="add-year">Year</label>
+        <input id="add-year" name="year" placeholder="..." inputmode="numeric" autocomplete="off">
+        <label for="add-editor">Editor</label>
+        <input id="add-editor" name="editor" placeholder="..." autocomplete="off">
+        <label for="add-notes">Notes</label>
+        <textarea id="add-notes" name="notes" placeholder="..." rows="1"></textarea>
+      </div>
+      <div role="alert"><p class="message warning" id="duplicate-warning" hidden>You already have this book!</p></div>
+      <div class="dialog-actions">
+        <button class="confirm" id="add-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="about-dialog" aria-labelledby="about-heading">
+    <form method="dialog">
+      <div class="dialog-header">
+        <h2 id="about-heading">About this book</h2>
+        <button type="button" class="close" aria-label="Close"></button>
+      </div>
+      <div class="fields">
+        <label for="about-title">Title</label>
+        <input id="about-title" name="title" required autocomplete="off">
+        <label for="about-author">Author</label>
+        <input id="about-author" name="author" autocomplete="off">
+        <label for="about-year">Year</label>
+        <input id="about-year" name="year" inputmode="numeric" autocomplete="off">
+        <label for="about-editor">Editor</label>
+        <input id="about-editor" name="editor" autocomplete="off">
+        <label for="about-notes">Notes</label>
+        <textarea id="about-notes" name="notes" rows="1"></textarea>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="delete" id="delete-book">Delete</button>
+        <button class="confirm">OK</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

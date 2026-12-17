@@ -1,0 +1,439 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("InstrumentSans.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --purple: #755af6;
+  --green: #89fcc7;
+  --orange: #f09660;
+  --yellow: #f9ff75;
+  --grey: #e7e7e7;
+  --placeholder: #757575;
+  --line: 1px solid #000;
+
+  /* Scales with the window: 24px at the references' width (1560px) */
+  --text: clamp(1.0625rem, 1.54vw, 1.5rem);
+  --row: 2.375em;
+  --side: 1.04em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--grey);
+  color: #000;
+  font: 600 var(--text) / 1.2 "Instrument Sans", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font: inherit;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button {
+  cursor: pointer;
+}
+
+::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: -3px;
+}
+
+/* While typing, only the cursor shows */
+:is(input, textarea):focus-visible {
+  outline: 0;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.96em;
+  padding-left: 1.42em;
+  background: var(--purple);
+  border-bottom: var(--line);
+}
+
+.site-header h1 {
+  font-size: 1.9em;
+}
+
+.list-actions {
+  display: flex;
+  align-self: stretch;
+}
+
+.list-actions button {
+  padding: 0 1.35em;
+}
+
+.list-actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Search and Add new: always in view, so the search stays visible on long lists */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 80.6% 19.4%;
+  height: var(--row);
+  border-bottom: var(--line);
+}
+
+.search {
+  display: flex;
+  min-width: 0;
+  background: #fff;
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 1.42em;
+  appearance: none;
+}
+
+/* Replaced by the same cross as the windows */
+#search::-webkit-search-cancel-button {
+  display: none;
+}
+
+#search::placeholder {
+  color: var(--placeholder);
+}
+
+.add-new {
+  padding: 0 1.35em;
+  background: var(--orange);
+  border-left: var(--line);
+}
+
+.add-new:active,
+body:has(#add-dialog[open]) .add-new {
+  background: var(--yellow);
+}
+
+/* Messages */
+.message {
+  margin: 0;
+  padding: 0.56em var(--side);
+  background: var(--grey);
+  border-bottom: var(--line);
+}
+
+.top-bar .message {
+  padding-left: 1.42em;
+  background: #fff;
+}
+
+.message.warning {
+  background: var(--orange);
+  border: var(--line);
+  border-top: 0;
+}
+
+/* Book list */
+.books {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.books th,
+.books td {
+  height: var(--row);
+  padding: 0 var(--side);
+  overflow: hidden;
+  border-bottom: var(--line);
+  font-weight: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.books :is(th, td) + :is(th, td) {
+  border-left: var(--line);
+}
+
+.books th {
+  background: var(--green);
+}
+
+.books th:nth-child(1) { width: 39.5%; }
+.books th:nth-child(2) { width: 28.4%; }
+.books th:nth-child(3) { width: 12.7%; }
+.books th:nth-child(4) { width: 19.4%; }
+
+.books tbody tr {
+  position: relative;
+  scroll-margin-top: var(--row);
+}
+
+/* Found by the search */
+.books tr.found {
+  background: var(--yellow);
+}
+
+.open-book {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Makes the whole row clickable */
+.open-book::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.open-book:focus-visible {
+  outline: 0;
+}
+
+.open-book:focus-visible::after {
+  outline: 3px solid #000;
+  outline-offset: -3px;
+}
+
+/* Windows */
+dialog {
+  width: 68.6%;
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(231 231 231 / 60%);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--row);
+  padding-left: var(--side);
+  background: var(--purple);
+  border: var(--line);
+}
+
+.close {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 2.75em;
+}
+
+.close::before,
+.close::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.05em;
+  height: 1px;
+  background: #000;
+  content: "";
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.fields {
+  border: var(--line);
+  border-top: 0;
+}
+
+.fields > * {
+  display: block;
+  width: 100%;
+  min-height: 2.33em;
+  padding: 0.56em var(--side);
+}
+
+.fields > * + * {
+  border-top: var(--line);
+}
+
+.fields label {
+  background: var(--yellow);
+}
+
+.fields :is(input, textarea) {
+  background: var(--grey);
+}
+
+.fields textarea {
+  max-height: 8em;
+  field-sizing: content;
+  resize: none;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dialog-actions button {
+  width: 20.8%;
+  min-width: max-content;
+  height: var(--row);
+  padding: 0 0.83em;
+  border: var(--line);
+  border-top: 0;
+}
+
+.dialog-actions button + button {
+  border-left: 0;
+}
+
+.delete {
+  background: var(--orange);
+}
+
+.confirm {
+  background: var(--green);
+}
+
+/* Smartphone */
+@media (max-width: 700px) {
+  :root {
+    --row: 2.75em;
+    --side: 1em;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.75em var(--side) 0;
+  }
+
+  .site-header h1 {
+    width: 100%;
+  }
+
+  .list-actions {
+    gap: 1.5em;
+  }
+
+  .list-actions button {
+    min-height: 2.6em;
+    padding: 0;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  #search {
+    padding: 0 0 0 var(--side);
+    text-overflow: ellipsis;
+  }
+
+  .add-new {
+    padding: 0 var(--side);
+  }
+
+  .top-bar .message {
+    padding-left: var(--side);
+  }
+
+  .books :is(th, td):nth-child(n + 3) {
+    display: none;
+  }
+
+  .books th:nth-child(1) { width: 58%; }
+  .books th:nth-child(2) { width: 42%; }
+
+  dialog {
+    width: 100%;
+    height: 100dvh;
+    background: var(--grey);
+  }
+
+  dialog form {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .dialog-header,
+  .fields,
+  .message.warning {
+    border-right: 0;
+    border-left: 0;
+  }
+
+  .dialog-header {
+    flex-shrink: 0;
+    border-top: 0;
+  }
+
+  .dialog-actions {
+    margin-top: auto;
+    border-top: var(--line);
+  }
+
+  .dialog-actions button {
+    flex: 1;
+    height: 3.25em;
+    padding: 0 var(--side);
+    border: 0;
+  }
+
+  .dialog-actions button + button {
+    border-left: var(--line);
+  }
+}
